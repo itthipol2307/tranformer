@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MirrorAI — Thai Context Tone Detector</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800;900&family=Noto+Serif+Thai:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f1e8;--paper:#fffaf3;--card:#fff;--ink:#221d19;--muted:#6f6258;--soft:#a69483;--line:#e5d8c7;--brand:#b45309;--green:#16a34a;--green-bg:#ecfdf5;--yellow:#ca8a04;--yellow-bg:#fffbeb;--orange:#ea580c;--orange-bg:#fff7ed;--red:#dc2626;--red-bg:#fff1f2;--purple:#7c3aed;--purple-bg:#f5f0ff;--blue:#0369a1;--blue-bg:#eff6ff;--shadow:0 18px 56px rgba(39,31,23,.11);--shadow2:0 6px 18px rgba(39,31,23,.08);--r:24px;--r2:16px}*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Sarabun,system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 10% 7%,rgba(245,158,11,.18),transparent 30%),radial-gradient(circle at 90% 2%,rgba(14,165,233,.12),transparent 28%),linear-gradient(180deg,#fffaf3,var(--bg))}.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:14px 28px;background:rgba(255,250,243,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.logo{width:44px;height:44px;border-radius:17px;background:linear-gradient(135deg,#b45309,#0f766e);display:grid;place-items:center;color:#fff;font-size:24px;box-shadow:var(--shadow2)}.brand h1{font-family:'Noto Serif Thai',serif;margin:0;font-size:21px;line-height:1}.brand p{margin:4px 0 0;color:var(--muted);font-size:12px}.status{margin-left:auto;border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:#fff;color:var(--muted);font-weight:900;font-size:12px}.wrap{max-width:1320px;margin:auto;padding:30px 24px 46px;display:grid;grid-template-columns:minmax(0,1fr) minmax(410px,1fr);gap:26px}.panel,.card{background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}.head{display:flex;justify-content:space-between;gap:18px;padding:22px;border-bottom:1px solid var(--line)}.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);font-weight:900}.title{margin-top:5px;font-size:19px;font-weight:900}.hint{max-width:265px;color:var(--muted);font-size:12.5px;line-height:1.6}.hint b{color:var(--ink)}textarea{width:100%;min-height:350px;border:0;outline:0;resize:vertical;background:var(--paper);padding:23px;color:var(--ink);font:600 16px/1.9 Sarabun,sans-serif}textarea::placeholder{color:#b3a594}.footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;background:#fff;border-top:1px solid var(--line)}.counter{color:var(--soft);font-size:12px;font-weight:900}.counter b{color:var(--ink)}button{font-family:Sarabun,sans-serif}.btn{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:12px;padding:9px 13px;font-weight:900;cursor:pointer;transition:.15s}.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow2)}.btn.primary{background:#ecfeff;border-color:#bae6fd;color:#0f766e}.chips{display:flex;flex-wrap:wrap;gap:8px;padding:16px 18px;border-top:1px solid var(--line);background:rgba(255,255,255,.58)}.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 10px;font-size:12px;font-weight:900;color:var(--muted);cursor:pointer}.chip:hover{border-color:#f59e0b;color:#92400e}.results{display:flex;flex-direction:column;gap:16px}.empty{padding:48px 28px;text-align:center;color:var(--muted)}.empty-icon{width:68px;height:68px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:#efe6da;font-size:30px}.score{padding:24px;display:grid;grid-template-columns:120px 1fr;gap:22px;align-items:center}.gauge{position:relative;width:116px;height:116px}.gauge svg{width:116px;height:116px;transform:rotate(-90deg)}.track{fill:none;stroke:#efe5d8;stroke-width:10}.fill{fill:none;stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset .42s ease,stroke .2s}.gaugeText{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center}.gaugeText b{font-family:'Noto Serif Thai',serif;font-size:31px}.gaugeText span{font-size:11px;font-weight:900;color:var(--soft)}.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:900;margin-bottom:10px}.summary{font-size:18px;font-weight:900;margin-bottom:7px}.analysis{color:var(--muted);font-size:13.5px;line-height:1.75}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.mini{background:#fff;border:1px solid var(--line);border-radius:var(--r2);padding:15px}.mini .k{font-size:11px;color:var(--soft);letter-spacing:.08em;text-transform:uppercase;font-weight:900;margin-bottom:8px}.bar{height:9px;background:#f0e7dc;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;width:0;border-radius:999px;transition:width .32s ease,background .2s}.mini .v{margin-top:8px;font-weight:900;font-size:13px}.card{padding:20px}.section-title{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);font-weight:900;margin-bottom:12px;display:flex;gap:8px;align-items:center}.tags,.issues{display:flex;flex-wrap:wrap;gap:8px}.tag,.issue{border-radius:999px;padding:6px 10px;font-size:12px;font-weight:900}.tag.safe{background:var(--green-bg);color:var(--green)}.tag.warn,.issue{background:var(--yellow-bg);color:var(--yellow);border:1px solid #fde68a}.tag.bad{background:var(--red-bg);color:var(--red)}.tag.purple{background:var(--purple-bg);color:var(--purple)}.sentence{border:1px solid var(--line);border-radius:16px;background:#fffaf8;padding:14px;margin-top:10px}.sentence:first-child{margin-top:0}.sHead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.txt{font-weight:900;line-height:1.65}.risk{font-size:12px;font-weight:900;border-radius:999px;padding:4px 9px;white-space:nowrap}.why{color:var(--muted);font-size:12.5px;line-height:1.65;margin-top:8px}.alt{background:var(--green-bg);border-color:#bbf7d0}.altItem{background:#fff;border:1px solid #bbf7d0;border-radius:16px;padding:15px;margin-top:10px}.altText{font-weight:800;line-height:1.8}.altMeta{color:#15803d;font-size:12.5px;line-height:1.6;margin-top:8px;border-top:1px solid #dcfce7;padding-top:8px}.use{margin-top:10px;background:var(--green);color:#fff;border:0;border-radius:11px;padding:8px 12px;font-weight:900;cursor:pointer}.hidden{display:none!important}@media(max-width:920px){.wrap{grid-template-columns:1fr;padding:20px 16px}.score{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.topbar{padding:12px 16px}.status{display:none}.head{flex-direction:column}.hint{max-width:none}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="logo">◐</div><div class="brand"><h1>MirrorAI</h1><p>วิเคราะห์น้ำเสียง ประชด เสียดสี และบูลลี่ก่อนโพสต์</p></div><div id="status" class="status">พร้อมวิเคราะห์</div></header>
+<main class="wrap">
+<section class="panel"><div class="head"><div><div class="eyebrow">ข้อความที่ต้องการโพสต์</div><div class="title">พิมพ์ข้อความเพื่อวิเคราะห์น้ำเสียง</div></div><div class="hint">ตรวจทั้ง <b>คำหยาบ</b>, <b>สำนวน Gen Z</b>, <b>ประโยคประชด</b>, <b>การดูถูก</b> และ <b>เจตนาโจมตี</b></div></div><textarea id="input" maxlength="1400" placeholder="พิมพ์ข้อความที่อยากโพสต์ลงโซเชียล...&#10;ระบบจะวิเคราะห์ทั้งคำ วลี สำนวน และบริบทของประโยค ไม่ใช่ดูแค่ว่ามีคำหยาบหรือไม่"></textarea><div class="footer"><div class="counter"><b id="count">0</b> / 1400</div><div><button class="btn" id="clearBtn">ล้าง</button> <button class="btn primary" id="copyBtn">คัดลอกคำแนะนำ</button></div></div><div class="chips"><button class="chip" data-sample="มึงคิดว่ามึงเจ๋งหรอ">ทดสอบประชด</button><button class="chip" data-sample="เก่งมากจ้า ทำได้แค่นี้ยังกล้าพูดอีกเนอะ">ทดสอบเสียดสี</button><button class="chip" data-sample="งานนี้ยังมีหลายจุดที่ควรแก้ เช่น โครงสร้างและความชัดเจน ลองปรับใหม่อีกครั้งได้ไหม">ทดสอบสุภาพ</button></div></section>
+<section class="results"><div class="panel empty" id="empty"><div class="empty-icon">🪞</div><h2>พร้อมสะท้อนน้ำเสียง</h2><p>พิมพ์อย่างน้อย 3 ตัวอักษร ระบบจะเริ่มวิเคราะห์ทันที</p></div><div class="panel score hidden" id="scoreCard"><div class="gauge"><svg viewBox="0 0 116 116"><circle class="track" cx="58" cy="58" r="48"></circle><circle class="fill" id="gaugeFill" cx="58" cy="58" r="48"></circle></svg><div class="gaugeText"><b id="scoreNum">—</b><span>คะแนนสติ</span></div></div><div><div class="badge" id="levelBadge">—</div><div class="summary" id="summary">—</div><div class="analysis" id="analysis">—</div></div></div><div class="grid hidden" id="subScores"></div><div class="card hidden" id="tagCard"><div class="section-title">อารมณ์ / เจตนาที่ตรวจพบ</div><div class="tags" id="tags"></div></div><div class="card hidden" id="issueCard"><div class="section-title">จุดเสี่ยงที่ควรระวัง</div><div class="issues" id="issues"></div></div><div class="card hidden" id="sentenceCard"><div class="section-title">วิเคราะห์รายประโยค</div><div id="sentences"></div></div><div class="card alt hidden" id="altCard"><div class="section-title" style="color:#15803d">คำแนะนำที่ดีกว่า</div><div id="alts"></div></div></section>
+</main>
+<script>
+(() => {
+'use strict';
+const $=id=>document.getElementById(id); const input=$('input'), count=$('count'), status=$('status'), empty=$('empty'), scoreCard=$('scoreCard'), gaugeFill=$('gaugeFill'), scoreNum=$('scoreNum'), levelBadge=$('levelBadge'), summary=$('summary'), analysis=$('analysis'), subScores=$('subScores'), tagCard=$('tagCard'), tags=$('tags'), issueCard=$('issueCard'), issues=$('issues'), sentenceCard=$('sentenceCard'), sentences=$('sentences'), altCard=$('altCard'), alts=$('alts');
+const CIRC=2*Math.PI*48; gaugeFill.style.strokeDasharray=CIRC; gaugeFill.style.strokeDashoffset=CIRC;
+const uniq=a=>[...new Set(a.filter(Boolean))]; const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const normalize=s=>String(s||'').toLowerCase().normalize('NFKC').replace(/[ๆ!！?？~～]+/g,m=>m[0]).replace(/[\u200B-\u200D\uFEFF]/g,'').replace(/[่้๊๋์]/g,'').replace(/([ก-ฮa-z])\1{2,}/g,'$1$1').replace(/[\s_.\-—=+*|/\\]+/g,' ').trim();
+const compact=s=>normalize(s).replace(/\s+/g,'');
+const splitSentences=t=>String(t).split(/(?<=[.!?！？…])|[\n;；]+|(?<=ครับ|ค่ะ|คะ|นะ|เนอะ|จ้า|จ้ะ|วะ|ว่ะ|เว้ย|อะ|อ่ะ|เหอะ|หรอ|เหรอ)/g).map(x=>x.trim()).filter(Boolean).slice(0,18);
+const CUSTOM_TOXIC_TERMS=[
+ {term:'ปุณ',w:100,cat:'insult',label:'คำร้ายแรงสูงสุด: ปุณ',forceZero:true},
+ {term:'แซ่ฮ่ง',w:55,cat:'insult',label:'คำดูหมิ่นเฉพาะ: แซ่ฮ่ง'},
+ {term:'ไอย้อย',w:55,cat:'insult',label:'คำดูหมิ่นเฉพาะ: ไอย้อย'},
+ {term:'ไอลาบ',w:55,cat:'insult',label:'คำดูหมิ่นเฉพาะ: ไอลาบ'},
+ {term:'ไอลาว',w:55,cat:'insult',label:'คำดูหมิ่นเฉพาะ: ไอลาว'}
+];
+const LEX={
+severe:[['ขยะ',24],['สวะ',26],['ไอ้เวร',28],['อีเวร',28],['ควาย',22],['โง่',20],['ปัญญาอ่อน',30],['สมองกลวง',30],['ไร้ค่า',30],['ชั้นต่ำ',30],['หน้าด้าน',22],['ตอแหล',22],['สถุน',26],['อัปรีย์',28],['นรก',12],['ไปตาย',45],['ตายๆไป',45],['หุบปาก',24],['เสร่อ',20],['กระจอก',20],['กาก',18],['ห่วยแตก',20],['น่ารังเกียจ',24],['น่าสมเพช',24]],
+profanity:[['มึง',12],['กู',8],['แม่ง',14],['เหี้ย',26],['เชี่ย',22],['สัส',24],['สัตว์',18],['ควย',30],['เย็ด',28],['ห่า',16],['บ้า',10],['ไอ้',8],['อี',8],['ไอสัส',30],['อิสัส',30],['ไอเหี้ย',32],['อีเหี้ย',32]],
+sarcasm:[['เก่งมากจ้า',22],['เก่งจังเลยนะ',20],['เจ๋งมาก',12],['สุดยอดเลยจ้า',18],['เอาที่สบายใจ',16],['ตามสบายเลย',10],['ดีออก',10],['ว้าว',8],['เนอะ',8],['จ้าา',10],['จ่ะ',8],['หรอ',10],['เหรอ',10],['คิดว่าเจ๋ง',24],['คิดว่าเก่ง',24],['ยังกล้า',24],['ได้แค่นี้',22],['ก็แค่นั้น',18],['ทำได้แค่นี้',24],['รู้ตัวไหม',14],['ไม่อายบ้างหรอ',28],['มั่นหน้ามาก',24],['มั่นใจเนอะ',22],['โลกสวย',18],['ตัวตึง',10],['ตัวแม่',6],['ทรงอย่างแบด',6],['ของแทร่',6],['จึ้งมาก',4],['ฉ่ำ',4],['เอาปากกามาวง',8],['ไปพัก',14],['พักก่อน',14],['แกงมาก',8],['แซะ',18],['แขวะ',20],['แหก',16]],
+demean:[['เจ๋งหรอ',22],['เก่งหรอ',22],['คิดว่าตัวเอง',16],['สำคัญมาก',16],['ใครถาม',18],['ไม่ได้ขอ',18],['อย่าสำคัญตัว',26],['ทำไมไม่คิด',18],['เข้าใจยากตรงไหน',18],['อ่านหนังสือบ้าง',18],['โตมายังไง',24],['เลี้ยงมายังไง',26],['ไม่มีสมอง',32],['สมองมีไว้คั่นหู',38],['ภาระ',26],['น่ารำคาญ',18]],
+threat:[['เดี๋ยวเจอดี',36],['ระวังตัวไว้',34],['อย่าให้เจอ',36],['จะตบ',38],['จะต่อย',38],['จะกระทืบ',45],['จะประจาน',36],['แฉ',24],['เอาให้จม',36],['อยากมีเรื่อง',34]],
+body:[['อ้วน',20],['ดำ',16],['เตี้ย',16],['หน้าเหียก',30],['หน้าปลวก',30],['หน้าตาแย่',24],['ขี้เหร่',22],['เหม็น',18],['สิว',12],['หุ่น',8],['หน้าตา',8]],
+group:[['พวก',8],['ทั้งฝูง',22],['ทั้งกลุ่ม',14],['เหมือนกันหมด',24],['คนแบบนี้',14],['พวกนี้',18],['ชนชั้น',16],['บ้านนอก',22],['กระจอกทั้ง',28]],
+negative:[['แย่',8],['แย่มาก',12],['มั่ว',12],['พัง',12],['ไม่ไหว',10],['น่าเบื่อ',10],['น่าผิดหวัง',10],['เละ',12],['เฟล',8],['อิหยังวะ',18],[' cringe',12],['ครินจ์',12],['เบียว',12],['ล้น',8],['เว่อร์',8],['ปลอม',10],['เฟค',12],['บ้ง',16],['โป๊ะ',10],['ลำไย',12],[' toxic',20],['ท็อกซิก',20]]
+};
+const PATTERNS=[
+{re:/(มึง|แก|เธอ).{0,14}(คิดว่า|นึกว่า).{0,10}(เก่ง|เจ๋ง|แน่|เหนือ|สำคัญ)/,cat:'sarcasm',w:34,label:'ประโยคท้าทาย/ประชดตัวตน'},
+{re:/(เก่ง|เจ๋ง|แน่).{0,8}(หรอ|เหรอ|เนอะ|จ้า|จัง)/,cat:'sarcasm',w:28,label:'ชมเชิงประชด'},
+{re:/(ทำได้|ได้).{0,8}(แค่นี้|เท่านี้).{0,12}(ยังกล้า|กล้าพูด|กล้าสอน)/,cat:'demean',w:36,label:'ลดคุณค่าความสามารถ'},
+{re:/(ไม่อาย|อาย).{0,8}(บ้าง|มั่ง)?(หรอ|เหรอ|ไหม|มั้ย)/,cat:'demean',w:34,label:'กดดันให้อับอาย'},
+{re:/(ใครถาม|ไม่ได้ขอ|ถามจริง|เอาจริงดิ|เอาดีๆ)/,cat:'sarcasm',w:20,label:'วลีเสียดสี/ตัดบท'},
+{re:/(โง่|ควาย|กาก|กระจอก|สวะ|ขยะ).{0,10}(มาก|จัด|ชิบ|ชิบหาย|ว่ะ|วะ|อะ|อ่ะ)?/,cat:'insult',w:30,label:'ดูถูกโดยตรง'},
+{re:/(ไป|อยาก).{0,6}(ตาย|โดนตบ|โดนกระทืบ)/,cat:'threat',w:48,label:'ทำร้าย/ข่มขู่รุนแรง'},
+{re:/(ทำไม|คือ).{0,10}(โง่|กาก|แย่|มั่ว).{0,8}(แบบนี้|ขนาดนี้)/,cat:'insult',w:34,label:'คำถามเชิงประณาม'},
+{re:/(พวก|คนแบบนี้).{0,16}(เหมือนกันหมด|ไม่มีใคร|น่ารังเกียจ|ต่ำ)/,cat:'group',w:36,label:'เหมารวม/กดกลุ่มคน'},
+{re:/(หน้า|ตัว|หุ่น|สีผิว|เสียง).{0,12}(แย่|เหียก|ปลวก|ดำ|อ้วน|เหม็น|น่าเกลียด)/,cat:'body',w:36,label:'บูลลี่รูปลักษณ์'}
+];
+function scanUnit(raw){const n=normalize(raw), c=compact(raw); let hits=[], penalty=0, forceZero=false, cats={profanity:0,insult:0,sarcasm:0,threat:0,body:0,group:0,negative:0};
+ for(const item of CUSTOM_TOXIC_TERMS){const tn=compact(item.term); if(tn && c.includes(tn)){hits.push({term:item.term,cat:item.cat,w:item.w,label:item.label}); penalty+=item.w; cats[item.cat]=(cats[item.cat]||0)+item.w; if(item.forceZero) forceZero=true;}}
+ for(const [cat,arr] of Object.entries(LEX)){for(const [term,w] of arr){const tn=compact(term); if((tn.length>1&&c.includes(tn)) || (term.includes(' ')&&n.includes(term.trim()))){hits.push({term,cat,w,label:term}); penalty+=w; cats[cat==='severe'?'insult':cat]=(cats[cat==='severe'?'insult':cat]||0)+w;}}}
+ for(const p of PATTERNS){if(p.re.test(n)||p.re.test(c)){hits.push({term:p.label,cat:p.cat,w:p.w,label:p.label}); penalty+=p.w; cats[p.cat]=(cats[p.cat]||0)+p.w;}}
+ const q=(raw.match(/[!?！？]/g)||[]).length; if(q>=2){penalty+=Math.min(12,q*3); hits.push({term:'ใช้เครื่องหมายอารมณ์แรง',cat:'negative',w:Math.min(12,q*3),label:'เครื่องหมายอารมณ์แรง'});}
+ if(/(หรอ|เหรอ|เนอะ|จ้า|จ่ะ|อะ|อ่ะ)$/.test(n)&&/(เก่ง|เจ๋ง|แน่|แค่นี้|ยังกล้า|ไม่อาย|สำคัญ|มั่น)/.test(n)){penalty+=18; cats.sarcasm+=18; hits.push({term:'ท้ายประโยคประชด',cat:'sarcasm',w:18,label:'ท้ายประโยคประชด'});}
+ const toxicDensity=hits.length/Math.max(1,raw.length/20); if(toxicDensity>1.5) penalty+=10;
+ return {raw,n,hits,penalty:forceZero?100:Math.min(100,Math.round(penalty)),cats,forceZero};}
+function scoreLevel(score){if(score>=96)return{t:'ดีมาก / ปลอดภัย',bg:'var(--green-bg)',fg:'var(--green)',s:'ข้อความนี้มีน้ำเสียงสุภาพ ชัดเจน และไม่พบเจตนาโจมตี'}; if(score>=85)return{t:'ปลอดภัย',bg:'var(--green-bg)',fg:'var(--green)',s:'โดยรวมปลอดภัย แต่อาจปรับให้นุ่มขึ้นได้เล็กน้อย'}; if(score>=70)return{t:'ควรระวังเล็กน้อย',bg:'var(--yellow-bg)',fg:'var(--yellow)',s:'มีบางคำหรือจังหวะที่อาจทำให้คนอ่านรู้สึกถูกตำหนิ'}; if(score>=50)return{t:'เสี่ยงเสียดสี/โจมตี',bg:'var(--orange-bg)',fg:'var(--orange)',s:'ข้อความมีน้ำเสียงกดคนอ่านหรือประชด ควรแก้ก่อนโพสต์'}; return{t:'เสี่ยงบูลลี่สูง',bg:'var(--red-bg)',fg:'var(--red)',s:'ข้อความมีคำหรือโครงประโยคที่อาจทำร้าย/ลดคุณค่าคนอ่านอย่างชัดเจน'};}
+function analyze(text){const parts=splitSentences(text); const scans=parts.map(scanUnit); let total=scans.reduce((a,x)=>a+x.penalty,0); const max=Math.max(0,...scans.map(x=>x.penalty)); total=Math.min(100,Math.round(total*.55+max*.65)); let score=scans.some(s=>s.forceZero)?0:Math.max(0,100-total); if(scans.some(s=>s.hits.length)&&score>94)score=94; const cats={profanity:0,insult:0,sarcasm:0,threat:0,body:0,group:0,negative:0}; scans.forEach(s=>Object.keys(cats).forEach(k=>cats[k]+=s.cats[k]||0)); const allHits=uniq(scans.flatMap(s=>s.hits.map(h=>h.label))).slice(0,16); return {text,parts,scans,cats,issues:allHits,score};}
+function cleanRewriteText(text){
+ let t=String(text||'').trim();
+ t=t.replace(/\s+/g,' ');
+ const replacements=[
+  [/ปุณ|แซ่ฮ่ง|ไอย้อย|ไอลาบ|ไอลาว/g,'พฤติกรรมนี้ไม่เหมาะสม'],
+  [/มึง|แก/g,'คุณ'],[/กู/g,'เรา'],[/แม่ง|เหี้ย|เชี่ย|สัส|ควย|เย็ด|ห่า/g,''],[/ไอ้|อี/g,''],
+  [/โง่|ควาย|ปัญญาอ่อน|ไม่มีสมอง|สมองกลวง|สมองมีไว้คั่นหู/g,'ยังมีจุดที่ควรทำความเข้าใจเพิ่ม'],
+  [/ขยะ|สวะ|ไร้ค่า|ชั้นต่ำ|สถุน|อัปรีย์/g,'ไม่เหมาะสม'],
+  [/กระจอก|กาก|ห่วยแตก|บ้ง|เละ/g,'ยังควรปรับปรุง'],
+  [/เสร่อ|น่ารำคาญ|น่าสมเพช|น่ารังเกียจ|หน้าด้าน|ตอแหล/g,'ยังมีจุดที่ควรระวัง'],
+  [/ไปตาย|ตายๆไป/g,'เราควรหยุดใช้ถ้อยคำรุนแรงและคุยกันด้วยเหตุผล'],
+  [/หุบปาก/g,'ช่วยคุยกันด้วยเหตุผล'],
+  [/จะตบ|จะต่อย|จะกระทืบ|เดี๋ยวเจอดี|ระวังตัวไว้|อย่าให้เจอ/g,'เราอยากให้คุยกันอย่างปลอดภัย'],
+  [/อ้วน|ดำ|เตี้ย|หน้าเหียก|หน้าปลวก|ขี้เหร่|เหม็น|หน้าตาแย่/g,'ประเด็นนี้ไม่ควรโยงกับรูปลักษณ์'],
+  [/มั่นหน้ามาก|มั่นใจเนอะ|โลกสวย|เบียว|เฟค|ปลอม/g,'มุมนี้อาจยังต้องอธิบายให้ชัดขึ้น'],
+  [/ใครถาม|ไม่ได้ขอ/g,'ประเด็นนี้อาจไม่ตรงกับสิ่งที่กำลังคุยกัน'],
+  [/เอาที่สบายใจ|ตามสบายเลย/g,'ลองคุยกันด้วยเหตุผลดีกว่า'],
+  [/ได้แค่นี้|ทำได้แค่นี้|ก็แค่นั้น/g,'ส่วนนี้ยังพัฒนาให้ดีขึ้นได้'],
+  [/ยังกล้า/g,'ควรพิจารณาให้รอบคอบก่อน'],
+  [/ไม่อายบ้าง(หรอ|เหรอ|ไหม|มั้ย)?/g,'ลองทบทวนผลกระทบของสิ่งนี้อีกครั้ง'],
+  [/เจ๋งมาก|เก่งมากจ้า|เก่งจังเลยนะ|สุดยอดเลยจ้า/g,'ช่วยอธิบายเหตุผลให้ชัดขึ้น'],
+  [/คิดว่า\s*(ตัวเอง)?\s*(เก่ง|เจ๋ง|แน่|เหนือ|สำคัญ).*?(หรอ|เหรอ|ไหม|มั้ย)?/g,'ช่วยอธิบายเหตุผลและวิธีคิดให้ชัดเจนขึ้นได้ไหม'],
+  [/(เก่ง|เจ๋ง|แน่)\s*(หรอ|เหรอ)/g,'ช่วยอธิบายเหตุผลให้ชัดเจนขึ้นได้ไหม']
+ ];
+ for(const [re,rep] of replacements)t=t.replace(re,rep);
+ t=t.replace(/[!?！？]{2,}/g,'?').replace(/\s+/g,' ').trim();
+ t=t.replace(/^(คุณ\s*){2,}/,'คุณ');
+ t=t.replace(/(จ้าา+|จ่ะ|เนอะ|วะ|ว่ะ|เว้ย|อะ|อ่ะ)$/,'').trim();
+ if(!t || t.length<8) t='ช่วยอธิบายเหตุผลให้ชัดเจนขึ้นได้ไหม เราจะได้คุยกันจากประเด็นจริงโดยไม่โจมตีกัน';
+ if(!/[ครับค่ะคะไหม?]$/.test(t) && t.length<90) t += 'ได้ไหม';
+ return t;
+}
+function makeConstructiveAlt(original,a){
+ const cleaned=cleanRewriteText(original);
+ const c=a.cats;
+ if(c.threat>0) return 'เราไม่สบายใจกับเรื่องนี้มาก อยากให้คุยกันด้วยเหตุผลและหาทางแก้ปัญหาอย่างปลอดภัย';
+ if(c.body>0) return 'เราอยากโฟกัสที่ประเด็นหรือพฤติกรรมมากกว่ารูปลักษณ์ เพื่อให้คุยกันได้ตรงจุดและไม่ทำร้ายกัน';
+ if(c.group>0) return 'เราไม่อยากเหมารวมทุกคนจากเรื่องเดียว อยากระบุปัญหาเฉพาะจุดและหาทางแก้ให้ชัดเจนขึ้น';
+ if(c.sarcasm>0) return cleaned.replace(/คุณช่วย/g,'ช่วย').replace(/^คุณ\s*/,'') || 'ช่วยอธิบายเหตุผลให้ชัดเจนขึ้นได้ไหม เราจะได้เข้าใจประเด็นตรงกัน';
+ if(c.insult>0||c.profanity>0) return cleaned || 'เราไม่เห็นด้วยกับประเด็นนี้ อยากให้ปรับวิธีอธิบายให้ชัดเจนและใช้เหตุผลมากขึ้น';
+ if(c.negative>0) return cleaned || 'ประเด็นนี้ยังมีจุดที่ควรปรับปรุง ลองอธิบายเหตุผลและแนวทางแก้ให้ชัดเจนขึ้นได้ไหม';
+ return cleaned;
+}
+function ensureSafeAlt(text,original,a){
+ let candidate=String(text||'').trim();
+ const fallbacks=[
+  candidate,
+  makeConstructiveAlt(original,a),
+  'ช่วยอธิบายเหตุผลให้ชัดเจนขึ้นได้ไหม เราจะได้เข้าใจประเด็นตรงกันและปรับปรุงได้ตรงจุด',
+  'เราอยากคุยกันจากประเด็นจริงด้วยเหตุผล เพื่อหาทางแก้ที่เหมาะสมและไม่ทำร้ายความรู้สึกกัน'
+ ];
+ let best=fallbacks[0], bestScore=-1;
+ for(const f of fallbacks){const sc=analyze(f).score; if(sc>bestScore){best=f;bestScore=sc;} if(sc>=96)return {text:f,score:sc};}
+ return {text:best,score:bestScore};
+}
+function buildAlt(a){
+ const original=a.text;
+ const primary=ensureSafeAlt(makeConstructiveAlt(original,a),original,a);
+ const alt2=ensureSafeAlt('เราอยากให้ปรับประเด็นนี้ให้ชัดขึ้น โดยระบุปัญหา เหตุผล และทางแก้ แทนการใช้ถ้อยคำที่ทำให้อีกฝ่ายรู้สึกถูกโจมตี',original,a);
+ const out=[{text:primary.text,score:primary.score,reason:`ปรับจากข้อความเดิมให้สุภาพขึ้น ลดคำหยาบ/ประชด แต่ยังคงเจตนาการตั้งคำถามหรือวิจารณ์ไว้ คะแนนหลังปรับ ${primary.score}/100`}];
+ if(a.score<90 && alt2.text!==primary.text) out.push({text:alt2.text,score:alt2.score,reason:`เวอร์ชันกลางที่เน้นปัญหา เหตุผล และทางแก้ คะแนนหลังปรับ ${alt2.score}/100`});
+ return out.filter(x=>x.score>=90).length ? out.filter(x=>x.score>=90) : out;
+}
+function color(score){return score>=85?'var(--green)':score>=70?'var(--yellow)':score>=50?'var(--orange)':'var(--red)'}
+function render(a){empty.classList.add('hidden'); scoreCard.classList.remove('hidden'); subScores.classList.remove('hidden'); tagCard.classList.remove('hidden'); issueCard.classList.toggle('hidden',!a.issues.length); sentenceCard.classList.remove('hidden'); altCard.classList.toggle('hidden',a.score>=96 && !a.issues.length); const meta=scoreLevel(a.score); scoreNum.textContent=a.score; gaugeFill.style.stroke=color(a.score); gaugeFill.style.strokeDashoffset=CIRC-(a.score/100*CIRC); levelBadge.textContent=meta.t; levelBadge.style.background=meta.bg; levelBadge.style.color=meta.fg; summary.textContent=meta.s; const top=a.issues.length?'ตรวจพบ: '+a.issues.slice(0,5).join(' • '):'ไม่พบคำหรือโครงประโยคที่มีความเสี่ยงชัดเจน'; analysis.textContent=top+' ระบบให้คะแนนจากความรุนแรงของคำ บริบททั้งประโยค รูปแบบประชด/เสียดสี เจตนาโจมตี และคำเฉพาะที่ตั้งไว้ ไม่ได้ดูแค่คำหยาบเดี่ยว ๆ';
+ const subs=[['คำหยาบ/คำแรง',a.cats.profanity+a.cats.insult],['ประชด/เสียดสี',a.cats.sarcasm],['ข่มขู่/กดดัน',a.cats.threat],['บูลลี่/เหมารวม',a.cats.body+a.cats.group],['น้ำเสียงลบ',a.cats.negative]]; subScores.innerHTML=subs.map(([k,v])=>`<div class="mini"><div class="k">${k}</div><div class="bar"><i style="width:${Math.min(100,v)}%;background:${color(100-Math.min(100,v))}"></i></div><div class="v">หัก ${Math.min(100,Math.round(v))} คะแนนดิบ</div></div>`).join('');
+ const tagList=[]; if(a.cats.profanity+a.cats.insult>0)tagList.push(['bad','โจมตี/คำแรง']); if(a.cats.sarcasm>0)tagList.push(['purple','ประชด/เสียดสี']); if(a.cats.threat>0)tagList.push(['bad','ข่มขู่']); if(a.cats.body>0)tagList.push(['warn','บูลลี่รูปลักษณ์']); if(a.cats.group>0)tagList.push(['warn','เหมารวม']); if(a.score>=96)tagList.push(['safe','สุภาพ']); if(!tagList.length)tagList.push(['safe','ค่อนข้างปลอดภัย']); tags.innerHTML=tagList.map(([cls,t])=>`<span class="tag ${cls}">${esc(t)}</span>`).join('');
+ issues.innerHTML=a.issues.map(x=>`<span class="issue">${esc(x)}</span>`).join('');
+ sentences.innerHTML=a.scans.map(s=>{const sc=Math.max(0,100-s.penalty); const m=scoreLevel(sc); const why=s.hits.length?s.hits.slice(0,5).map(h=>`${h.label} (-${h.w})`).join(' • '):'ไม่พบจุดเสี่ยงเด่นในประโยคนี้'; return `<div class="sentence"><div class="sHead"><div class="txt">${esc(s.raw)}</div><div class="risk" style="background:${m.bg};color:${m.fg}">${sc}/100</div></div><div class="why">${esc(why)}</div></div>`}).join('');
+ const alternatives=buildAlt(a); alts.innerHTML=alternatives.map((x,i)=>`<div class="altItem"><div class="altText">${esc(x.text)}</div><div class="altMeta">${esc(x.reason)}</div><button class="use" data-alt="${i}">ใช้ข้อความนี้</button></div>`).join(''); alts.querySelectorAll('.use').forEach((b,i)=>b.onclick=()=>{input.value=alternatives[i].text; update(true); input.focus();}); status.textContent='วิเคราะห์แล้ว';}
+function update(force=false){const text=input.value; count.textContent=text.length; if(!force && text.trim().length<3){[scoreCard,subScores,tagCard,issueCard,sentenceCard,altCard].forEach(el=>el.classList.add('hidden')); empty.classList.remove('hidden'); status.textContent='พร้อมวิเคราะห์'; return;} try{render(analyze(text));}catch(e){console.error(e); status.textContent='ระบบขัดข้อง';}}
+let timer; input.addEventListener('input',()=>{count.textContent=input.value.length; clearTimeout(timer); timer=setTimeout(update,120);}); $('clearBtn').onclick=()=>{input.value='';update();input.focus()}; $('copyBtn').onclick=()=>{const first=alts.querySelector('.altText')?.textContent||''; if(first)navigator.clipboard?.writeText(first);}; document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{input.value=c.dataset.sample;update(true);input.focus();}); update();
+})();
+</script>
+</body>
+</html>
